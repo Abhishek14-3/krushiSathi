@@ -1,0 +1,102 @@
+# PROJECT TITLE: Krushi Sathi - Unified Agriculture Platform
+# ROLE: Senior Full Stack Developer
+
+I want you to build a complete, mobile-responsive web application called "Krushi Sathi". 
+This is a 3-sided marketplace connecting Farmers, Equipment Sellers, and Laborers.
+
+## 1. TECH STACK (Strict Requirements)
+- **Frontend:** React (Vite), TailwindCSS, Lucide React (for icons).
+- **Backend:** Node.js with Express.
+- **Database:** PostgreSQL (preferable) or SQLite (for simple start).
+- **Authentication:** JSON Web Tokens (JWT) with bcrypt for password hashing.
+- **Architecture:** REST API connecting Frontend to Backend.
+
+## 2. CORE FEATURES & ROLES
+The app must have a generic Landing Page with a "Register/Login" button. 
+Upon registration, the user MUST select one of 3 roles. 
+The UI must adapt dynamically based on the logged-in role.
+
+### ROLE A: FARMER (Consumer)
+- **Dashboard:** View current weather (mock API), list of nearby equipment, and available laborers.
+- **Marketplace:** View items for sale (Seeds, Fertilizers).
+- **Rental Booking:** specific section to browse Tractors/Harvesters and "Book" them for a date.
+- **Hire Labor:** View profiles of Laborers and click "Contact" or "Hire".
+
+### ROLE B: SELLER (Provider)
+- **Inventory Management:** CRUD (Create, Read, Update, Delete) for Equipment.
+  - Fields: Name, Image URL, Price Per Hour, Description.
+- **Booking Requests:** View incoming rental requests from Farmers (Accept/Reject).
+
+### ROLE C: LABORER (Service Provider)
+- **Profile Builder:** Edit profile to add "Skills" (e.g., Harvesting, Sowing) and "Daily Wage".
+- **Availability Toggle:** A simple switch for "Available for Work" / "Not Available".
+- **Job Board:** View requests from Farmers.
+
+## 3. DATABASE SCHEMA (Relational)
+Please implement the following tables. Use foreign keys to link them.
+
+1. **users**
+   - id (UUID, Primary Key)
+   - name (String)
+   - phone (String, Unique) - *Used for Login*
+   - password_hash (String)
+   - role (Enum: 'FARMER', 'SELLER', 'LABORER')
+   - created_at (Timestamp)
+
+2. **products** (For the Shopping Marketplace)
+   - id (PK)
+   - name, description, price, image_url
+   - category (Seeds, Fertilizer, Tools)
+
+3. **equipment** (Owned by Sellers)
+   - id (PK)
+   - seller_id (FK -> users.id)
+   - name (e.g., "John Deere Tractor")
+   - price_per_hour
+   - is_available (Boolean)
+
+4. **bookings** (Rentals)
+   - id (PK)
+   - equipment_id (FK -> equipment.id)
+   - farmer_id (FK -> users.id)
+   - start_date, end_date
+   - status (Pending, Approved, Rejected)
+
+5. **labor_profiles** (Linked to Laborer Users)
+   - user_id (FK -> users.id)
+   - skills (Text or Array)
+   - daily_wage
+   - is_verified (Boolean, default false)
+
+## 4. STEP-BY-STEP IMPLEMENTATION PLAN
+Please execute this project in the following order to avoid errors:
+
+**Phase 1: Setup & Backend**
+1. Initialize the Node.js/Express server.
+2. Set up the Database (PostgreSQL/SQLite) and create the tables defined above.
+3. Create the Authentication API (Register, Login, Get Current User). 
+   *Critical:* Ensure the token payload includes the user's `role`.
+
+**Phase 2: Frontend Skeleton**
+4. Initialize React with TailwindCSS.
+5. Create the Authentication Pages (Login/Register) with a "Role Selection" dropdown during signup.
+6. Create a `Protected Route` component that redirects users if not logged in.
+
+**Phase 3: Role-Specific Dashboards**
+7. **Farmer Dashboard:** Fetch and display products and equipment.
+8. **Seller Dashboard:** Create a form to "Add Equipment" and a list to view "My Equipment".
+9. **Laborer Dashboard:** Create a form to "Edit Profile" (Skills/Wage).
+
+**Phase 4: Interactions**
+10. Implement the "Book Equipment" flow (Farmer clicks book -> saves to DB -> Seller sees it).
+11. Implement the "Hire Laborer" view (Simple list of laborers for now).
+
+## 5. DESIGN GUIDELINES
+- **Mobile First:** Most users are on phones. Make buttons large and navigation simple (Bottom Tab Bar preferred for mobile).
+- **Language:** Keep the UI text simple.
+- **Error Handling:** If an API call fails, show a toast notification (e.g., "Booking Failed").
+
+## IMPORTANT INSTRUCTION
+Start by setting up the **File Structure** and the **Server Entry Point**. 
+Once the server is running, proceed to the Database setup. 
+Do not write all code at once; build it component by component.
