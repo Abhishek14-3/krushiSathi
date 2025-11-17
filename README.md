@@ -1,0 +1,2 @@
+# krushiSathi
+a farmer app
